@@ -55,3 +55,4 @@ In the example stack-config file above, there are two stacks defined. One is int
 ```
 databaseConnectionString: '|Ref|myapp-persistence|databaseConnectionString'
 ```
+If the referenced stack is defined in the same stack-configuration file, Cfn-Sphere also handles dependencies between the stacks and automatically computes a processing order as described in [Stack-Dependency-Management](https://github.com/cfn-sphere/cfn-sphere/wiki/Stack-Dependency-Management).

@@ -72,7 +72,24 @@ Key:
 ```
 # Simplifications for EC2 UserData definition
 ## Taupage UserData
+Cfg-Sphere massively simplifies definition of [Taupage](http://stups.readthedocs.org/en/latest/components/taupage.html) UserData in CloudFormation templates. The following block illustrates a simple example in yaml format, the CloudFormation JSON representation and finally the rendered EC2 UserData block.
+#### Cfn-Sphere Syntax
+```YAML
+'@TaupageUserData@':
+  healthcheck:
+    type: elb
+    loadbalancer_name: '|Ref|elb'
+  source:
+    '|Join|:'
+    - my-registry/my-app
+    - '|Ref|dockerImageVersion'
+  environment:
+    QUEUE_URL: '|Ref|Queue'
+    REST_API_KEY: '|Ref|restApiKey'
+```
+
 #### Cloudformation JSON Syntax
+This is what Cfn-Sphere generates:
 ```JSON
 {
   "UserData": {
@@ -150,8 +167,8 @@ Key:
   }
 }
 ```
-
 #### Rendered EC2 UserData
+This is what Cloudformation injects as EC2 UserData:
 ```YAML
 #taupage-ami-config
 healthcheck:

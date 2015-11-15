@@ -1,3 +1,11 @@
+**Index**
+* [General](#general)
+* [Example stacks.yml file](#example-file)
+* [Reference](#reference)
+
+***
+
+<a name="general"></a>
 # General
 Cfn-Sphere uses stack configuration files as single source of truth about stacks and their templates and parameters. You can use several stack configuration files depending on your needs.
 
@@ -6,6 +14,7 @@ Characteristics of stacks being configured in one stack-configuration file:
 * cfn-sphere respects dependencies and order of the stacks by tracking parameter references
 
 # Example File
+<a name="example-file"></a>
 Example contents of stacks.yml file:
 ```YAML
 region: eu-west-1
@@ -23,6 +32,7 @@ stacks:
       rdsInstanceType: 't2.micro'
       multiAzDeployment: false
 ```
+<a name="reference"></a>
 # Reference:
 ## Stacks.yml reference
 |Key|Description|Required|Example|

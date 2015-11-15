@@ -1,4 +1,16 @@
+**Index**
+* [Simplifications for CloudFormation builtin functions](#cfn-simplifications)
+  * [References](#references)
+  * [Attribute References](#attribute-references)
+  * [String Joins](#string-joins)
+* [Simplifications for EC2 UserData definition](#userdata-simplifications)
+  * [Taupage UserData](#taupage-userdata)
+
+***
+<a name="cfn-simplifications"></a>
 # Simplifications for CloudFormation builtin functions
+
+<a name="references"></a>
 ## References
 #### CloudFormation Syntax
 ```JSON
@@ -18,6 +30,7 @@ Key: "|Ref|myResource"
     "Key": "|Ref|myResource"
 }
 ```
+<a name="attribute-references"></a>
 ## Attribute References
 #### CloudFormation Syntax
 ```JSON
@@ -37,6 +50,8 @@ Key: "|GetAtt|myResource|attribute"
     "Key": "|GetAtt|myResource|attribute"
 }
 ```
+
+<a name="string-joins"></a>
 ## String Joins
 #### CloudFormation Syntax
 ```JSON
@@ -70,7 +85,9 @@ Key:
     }
 }
 ```
+<a name="userdata-simplifications"></a>
 # Simplifications for EC2 UserData definition
+<a name="taupage-userdata"></a>
 ## Taupage UserData
 Cfg-Sphere massively simplifies definition of [Taupage](http://stups.readthedocs.org/en/latest/components/taupage.html) UserData in CloudFormation templates. The following block illustrates a simple example in yaml format, the CloudFormation JSON representation and finally the rendered EC2 UserData block.
 #### Cfn-Sphere Syntax
@@ -89,7 +106,7 @@ Cfg-Sphere massively simplifies definition of [Taupage](http://stups.readthedocs
 ```
 
 #### Cloudformation JSON Syntax
-This is what Cfn-Sphere generates:
+This is what Cfn-Sphere generates e.g. what you would need to write manually without this simplification:
 ```JSON
 {
   "UserData": {

@@ -1,7 +1,8 @@
 **Index**
 * [General](#general)
-* [Example stacks.yml file](#example-file)
-* [Reference](#reference)
+* [The StackConfig file](#stack-config-file)
+  * [File Reference](#file-reference)
+  * [Cross-Stack referencing](#cross-stack-referencing)
 
 ***
 
@@ -13,8 +14,8 @@ Characteristics of stacks being configured in one stack-configuration file:
 * create/update happens in one cfn-sphere transaction
 * cfn-sphere respects dependencies and order of the stacks by tracking parameter references
 
-# Example File
-<a name="example-file"></a>
+<a name="stack-config-file"></a>
+# The StackConfig file
 Example contents of stacks.yml file:
 ```YAML
 region: eu-west-1
@@ -32,17 +33,25 @@ stacks:
       rdsInstanceType: 't2.micro'
       multiAzDeployment: false
 ```
-<a name="reference"></a>
-# Reference:
-## Stacks.yml reference
+<a name="file-reference"></a>
+## File Reference:
+### Stacks.yml reference
 |Key|Description|Required|Example|
 | ------------- |:-------------:|:-------------:|-----:|
 |region|The region Cfn-Sphere will use for API interactions. In fact the region your resources will live in.|Yes|eu-west-1|
 |timeout|The time in seconds Cfn-Sphere will poll on CloudFormation stack events during create/update actions. Consider to increase this value if you have stacks needing long time to complete.|No|300|
 |stacks|Stacks to be defined in format: name:properties|Yes|see below|
 
-## Stack definition reference
+### Stack definition reference
 |Key|Description|Required|Options|Example|
 | ------------- |:-------------:|:-------------:|:-------------:| -----:|
 |**template-url**|Url to the CloudFormation template file|Yes|a relative (to the stacks.yml file) or absolute file path or S3 Url|templates/my-template.yml or /var/templates/my-template.yml or s3://my-bucket/my-template.yml|
 |**parameters**|Parameters for the stack as described in template|No|key:value pairs|myApiKey: superSecret123|
+
+<a name="cross-stack-referencing"></a>
+## Cross-Stack referencing
+One very powerful feature of Cfn-Sphere is the ability to link stacks by referencing one stacks output as parameter for another stack. This enables users to cut down templates to smaller functional pieces to simplify template reuse and mitigate impact of stack update problems.
+In the example stack-config file above, there are two stacks defined. One is intended to contain all resources to run an application while the other should only contain it's persistent components. Cfn-Sphere links these stacks by referencing the `databaseConnectionString` **output** from `myapp-persistence` stack as **parameter** in the `myapp` stack.
+```
+databaseConnectionString: '|Ref|myapp-persistence|databaseConnectionString'
+```

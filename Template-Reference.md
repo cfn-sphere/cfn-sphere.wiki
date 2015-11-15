@@ -191,7 +191,7 @@ This is what Cloudformation injects as EC2 UserData:
 healthcheck:
   type: elb
   loadbalancer_name: myapp-elb-BAD4RMBGPQIG
-source: my-source/my-app:660
+source: my-registry/my-app:660
 environment:
   QUEUE_URL: https://sqs.eu-west-1.amazonaws.com/12345678912/myQueue
   REST_API_KEY: mySuperSecretKey

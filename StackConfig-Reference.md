@@ -3,6 +3,7 @@
 * [The StackConfig file](#stack-config-file)
   * [File Reference](#file-reference)
   * [Cross-Stack referencing](#cross-stack-referencing)
+  * [Parameter Macros](#parameter-macros)
 
 ***
 
@@ -56,3 +57,35 @@ In the example stack-config file above, there are two stacks defined. One is int
 databaseConnectionString: '|Ref|myapp-persistence|databaseConnectionString'
 ```
 If the referenced stack is defined in the same stack-configuration file, Cfn-Sphere also handles dependencies between the stacks and automatically computes a processing order as described in [Stack-Dependency-Management](https://github.com/cfn-sphere/cfn-sphere/wiki/Stack-Dependency-Management).
+
+<a name="parameter-macros"></a>
+## Parameter Macros
+Cfn-Sphere implements several macros to support common use-cases which can be used as parameter values in the stack-configuration file.
+### Latest Taupage AMI
+To make sure that a stack always uses the latest Taupage base AMI, one can fill a corresponding parameter with `|LatestTaupageAmi|`. This resolves to the id of the latest AMI available with name matching "Taupage-AMI-".
+Example:
+```YAML
+region: eu-west-1
+timeout: 300
+stacks:
+  myapp:
+    template-url: templates/my-app.yml
+    parameters:
+      dockerImage: 'my-image'
+      dockerImageVersion: 100
+      baseAmiId: '|LatestTaupageAmi|'
+```
+### Keep Or Use Parameter Value
+There might be a situation where general infrastructure changes are a manual step and application deployments are automated in a CLD pipeline. One common implementation of this is to trigger CloudFormation updates only changing a parameter for the applications version. The causes trouble with Cfn-Sphere considering the stack-configuration file as it's single source of truth. In fact Cfn-Sphere would overwrite the never value of a parameter with whatever is stored in the config file. To overcome this limitation, one can use the `|KeepOrUse|` macro. This will use the given default value for stack creations and the last value for any update action on the stack.
+Example:
+```YAML
+region: eu-west-1
+timeout: 300
+stacks:
+  myapp:
+    template-url: templates/my-app.yml
+    parameters:
+      dockerImage: 'my-image'
+      dockerImageVersion: '|KeepOrUse|120'
+      baseAmiId: '|LatestTaupageAmi|'
+```

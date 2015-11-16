@@ -27,7 +27,7 @@ stacks:
     parameters:
       dockerImage: 'my-image'
       dockerImageVersion: 100
-      databaseConnectionString: '|Ref|myapp-persistence|databaseConnectionString'
+      databaseConnectionString: '|Ref|myapp-persistence.databaseConnectionString'
   myapp-persistence:
     template-url: templates/my-app-persistence.yml
     parameters:
@@ -54,7 +54,7 @@ stacks:
 One very powerful feature of Cfn-Sphere is the ability to link stacks by referencing one stacks output as parameter for another stack. This enables users to cut down templates to smaller functional pieces to simplify template reuse and mitigate impact of stack update problems.
 In the example stack-config file above, there are two stacks defined. One is intended to contain all resources to run an application while the other should only contain it's persistent components. Cfn-Sphere links these stacks by referencing the `databaseConnectionString` **output** from `myapp-persistence` stack as **parameter** in the `myapp` stack.
 ```
-databaseConnectionString: '|Ref|myapp-persistence|databaseConnectionString'
+databaseConnectionString: '|Ref|myapp-persistence.databaseConnectionString'
 ```
 If the referenced stack is defined in the same stack-configuration file, Cfn-Sphere also handles dependencies between the stacks and automatically computes a processing order as described in [Stack-Dependency-Management](https://github.com/cfn-sphere/cfn-sphere/wiki/Stack-Dependency-Management).
 

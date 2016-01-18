@@ -62,6 +62,22 @@ If the referenced stack is defined in the same stack-configuration file, Cfn-Sph
 <a name="parameter-macros"></a>
 ## Parameter Macros
 Cfn-Sphere implements several macros to support common use-cases which can be used as parameter values in the stack-configuration file.
+
+### KMS encrypted parameters
+KMS is very nice to ensure that there are no plain text credentials in any config file.
+Example:
+```YAML
+region: eu-west-1
+timeout: 300
+stacks:
+  myapp:
+    template-url: templates/my-app.yml
+    parameters:
+      dockerImage: 'my-image'
+      dockerImageVersion: 100
+      restApiKey: '|kms|<cyphertext>'
+```
+
 ### Latest Taupage AMI
 To make sure that a stack always uses the latest Taupage base AMI, one can fill a corresponding parameter with `|LatestTaupageAmi|`. This resolves to the id of the latest AMI available with name matching "Taupage-AMI-".
 Example:

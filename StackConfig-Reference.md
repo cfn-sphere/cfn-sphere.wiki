@@ -64,7 +64,8 @@ If the referenced stack is defined in the same stack-configuration file, Cfn-Sph
 Cfn-Sphere implements several macros to support common use-cases which can be used as parameter values in the stack-configuration file.
 
 ### KMS encrypted parameters
-KMS is very nice to ensure that there are no plain text credentials in any config file.
+KMS is very nice to ensure that there are no plain text credentials in any config file. One can encrypt something with KMS and put the cypher text into the stack configuration. The AWS iAM user/role used to execute cfn-sphere needs "kms:Decrypt" permission for the key used for encryption.
+
 Example:
 ```YAML
 region: eu-west-1

@@ -21,6 +21,8 @@ Example contents of stacks.yml file:
 ```YAML
 region: eu-west-1
 timeout: 300
+tags:
+  owner: 'foobar'
 stacks:
   myapp:
     template-url: templates/my-app.yml
@@ -41,6 +43,7 @@ stacks:
 | ------------- |:-------------:|:-------------:|-----:|
 |region|The region Cfn-Sphere will use for API interactions. In fact the region your resources will live in.|Yes|eu-west-1|
 |timeout|The time in seconds Cfn-Sphere will poll on CloudFormation stack events during create/update actions. Consider to increase this value if you have stacks needing long time to complete.|No|300|
+|**tags**|Tags for all stacks|No|key:value pairs|responsible-team: rst|
 |stacks|Stacks to be defined in format: name:properties|Yes|see below|
 
 ### Stack definition reference

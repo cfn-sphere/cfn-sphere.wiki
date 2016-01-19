@@ -41,10 +41,10 @@ stacks:
 ### Stacks.yml reference
 |Key|Description|Required|Example|
 | ------------- |:-------------:|:-------------:|-----:|
-|region|The region Cfn-Sphere will use for API interactions. In fact the region your resources will live in.|Yes|eu-west-1|
-|timeout|The time in seconds Cfn-Sphere will poll on CloudFormation stack events during create/update actions. Consider to increase this value if you have stacks needing long time to complete.|No|300|
+|**region**|The region Cfn-Sphere will use for API interactions. In fact the region your resources will live in.|Yes|eu-west-1|
+|**timeout**|The time in seconds Cfn-Sphere will poll on CloudFormation stack events during create/update actions. Consider to increase this value if you have stacks needing long time to complete.|No|300|
 |**tags**|Tags for all stacks|No|key:value pairs|responsible-team: rst|
-|stacks|Stacks to be defined in format: name:properties|Yes|see below|
+|**stacks**|Stacks to be defined in format: name:properties|Yes|see below|
 
 ### Stack definition reference
 |Key|Description|Required|Options|Example|

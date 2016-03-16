@@ -5,3 +5,4 @@
 * Version 0.1.26 ([Milestone Issues](https://github.com/cfn-sphere/cfn-sphere/issues?utf8=✓&q=milestone%3A0.1.26+))
 * Version 0.1.27 ([Milestone Issues](https://github.com/cfn-sphere/cfn-sphere/issues?utf8=✓&q=milestone%3A0.1.27+))
 * Version 0.1.28 ([Milestone Issues](https://github.com/cfn-sphere/cfn-sphere/issues?utf8=✓&q=milestone%3A0.1.28+))
+* Version 0.1.29 ([Milestone Issues](https://github.com/cfn-sphere/cfn-sphere/issues?utf8=✓&q=milestone%3A0.1.29+))

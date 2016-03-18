@@ -50,7 +50,7 @@ stacks:
 |Key|Description|Required|Options|Example|
 | ------------- |:-------------:|:-------------:|:-------------:| -----:|
 |**template-url**|Url to the CloudFormation template file|Yes|a relative (to the stacks.yml file) or absolute file path or S3 Url|templates/my-template.yml or /var/templates/my-template.yml or s3://my-bucket/my-template.yml|
-|**timeout**|The time in seconds Cfn-Sphere will poll on CloudFormation stack events during create/update actions. Consider to increase this value if you have stacks needing long time to complete.|No|600|
+|**timeout**|The time in seconds Cfn-Sphere will poll on CloudFormation stack events during create/update actions. Consider to increase this value if you have stacks needing long time to complete.|No|600|1200|
 |**parameters**|Parameters for the stack as described in template|No|key:value pairs|myApiKey: superSecret123|
 |**tags**|Tags for the stack|No|key:value pairs|responsible-team: rst|
 

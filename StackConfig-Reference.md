@@ -20,7 +20,6 @@ Characteristics of stacks being configured in one stack-configuration file:
 Example contents of stacks.yml file:
 ```YAML
 region: eu-west-1
-timeout: 300
 tags:
   owner: 'foobar'
 stacks:
@@ -73,7 +72,6 @@ KMS is very nice to ensure that there are no plain text credentials in any confi
 Example:
 ```YAML
 region: eu-west-1
-timeout: 300
 stacks:
   myapp:
     template-url: templates/my-app.yml
@@ -88,7 +86,6 @@ To make sure that a stack always uses the latest Taupage base AMI, one can fill 
 Example:
 ```YAML
 region: eu-west-1
-timeout: 300
 stacks:
   myapp:
     template-url: templates/my-app.yml
@@ -102,7 +99,6 @@ There might be a situation where general infrastructure changes are a manual ste
 Example:
 ```YAML
 region: eu-west-1
-timeout: 300
 stacks:
   myapp:
     template-url: templates/my-app.yml

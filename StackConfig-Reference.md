@@ -16,7 +16,7 @@ Characteristics of stacks being configured in one stack-configuration file:
 * cfn-sphere respects dependencies and order of the stacks by tracking parameter references
 
 ## Automatic Tagging
-If the stack configuration file is located in a git repository cfn-sphere tags the stack with: `config-git-repository: <remote URL of the master branch>`.
+If the stack configuration file is located in a git repository cfn-sphere tags the stacks with: `config-git-repository: <remote URL of the master branch>`.
 
 <a name="stack-config-file"></a>
 # The StackConfig file

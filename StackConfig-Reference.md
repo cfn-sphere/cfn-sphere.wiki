@@ -42,10 +42,14 @@ stacks:
 <a name="file-reference"></a>
 ## File Reference:
 ### Stacks.yml reference
-|Key|Description|Required|Example|
-| ------------- |:-------------:|:-------------:|-----:|
+|Key|Description|Required|Options|Example|
+| ------------- |:-------------:|:-------------:|:-------------:|-----:|
 |**region**|The region Cfn-Sphere will use for API interactions. In fact the region your resources will live in.|Yes|eu-west-1|
 |**tags**|Tags for all stacks|No|key:value pairs|responsible-team: rst|
+|**service-role**|iAM Role to be used to process the stacks|No|role arn|<role arn>|
+|**stack-policy-url**|S3 URL containing a stack policy to apply|No|s3 url|s3://my-bucket/my-policy.json|
+|**on_failure**|Defines action to be applied on creation failure.|No|'DO_NOTHING','ROLLBACK','DELETE'|ROLLBACK|
+|**disable_rollback**|Disable rollback if stack creation fails.|No|true, false|false|
 |**stacks**|Stacks to be defined in format: name:properties|Yes|see below|
 
 ### Stack definition reference
@@ -55,6 +59,10 @@ stacks:
 |**timeout**|The time in seconds Cfn-Sphere will poll on CloudFormation stack events during create/update actions. Consider to increase this value if you have stacks needing long time to complete.|No|600|1200|
 |**parameters**|Parameters for the stack as described in template|No|key:value pairs|myApiKey: superSecret123|
 |**tags**|Tags for the stack|No|key:value pairs|responsible-team: rst|
+|**service-role**|iAM Role to be used to process the stacks|No|role arn|<role arn>|
+|**stack-policy-url**|S3 URL containing a stack policy to apply|No|s3 url|s3://my-bucket/my-policy.json|
+|**on_failure**|Defines action to be applied on creation failure.|No|'DO_NOTHING','ROLLBACK','DELETE'|ROLLBACK|
+|**disable_rollback**|Disable rollback if stack creation fails.|No|true, false|false|
 
 <a name="cross-stack-referencing"></a>
 ## Cross-Stack referencing

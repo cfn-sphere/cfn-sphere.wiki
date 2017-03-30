@@ -85,6 +85,33 @@ Key:
     }
 }
 ```
+
+<a name="template includes"></a>
+## Template Includes
+#### CloudFormation Syntax
+```JSON
+{
+    "Resources": {
+        "Fn::Transform" : {
+       "Name" : "AWS::Include",
+       "Parameters" : {
+           "Location" : "s3://MyAmazonS3BucketName/MyFileName.json"
+        }
+    }
+}
+```
+#### Cfn-Sphere Yaml Syntax
+```YAML
+Key: 
+  "|Include|": "s3://MyAmazonS3BucketName/MyFileName.json"
+```
+#### Cfn-Sphere Json Syntax
+```JSON
+{
+    "|Include|": "s3://MyAmazonS3BucketName/MyFileName.json"
+}
+```
+
 <a name="userdata-simplifications"></a>
 # Simplifications for EC2 UserData definition
 <a name="taupage-userdata"></a>

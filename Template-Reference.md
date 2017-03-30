@@ -93,22 +93,24 @@ Key:
 {
     "Resources": {
         "Fn::Transform" : {
-       "Name" : "AWS::Include",
-       "Parameters" : {
-           "Location" : "s3://MyAmazonS3BucketName/MyFileName.json"
+           "Name" : "AWS::Include",
+           "Parameters" : {
+              "Location" : "s3://MyAmazonS3BucketName/MyFileName.json"
+           }
         }
     }
 }
 ```
 #### Cfn-Sphere Yaml Syntax
 ```YAML
-Key: 
-  "|Include|": "s3://MyAmazonS3BucketName/MyFileName.json"
+Resources: 
+  "|Include|": s3://MyAmazonS3BucketName/MyFileName.json
 ```
 #### Cfn-Sphere Json Syntax
 ```JSON
-{
+{ "Resources": {
     "|Include|": "s3://MyAmazonS3BucketName/MyFileName.json"
+    }
 }
 ```
 

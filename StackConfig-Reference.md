@@ -4,6 +4,10 @@
   * [File Reference](#file-reference)
   * [Cross-Stack referencing](#cross-stack-referencing)
   * [Parameter Macros](#parameter-macros)
+    * [File content referencing](#file-content-referencing)
+    * [KMS encrypted parameters](#file-content-referencing)
+    * [Latest Taupage AMI](#file-content-referencing)
+    * [Keep Or Use Parameter Value](#file-content-referencing)
 
 ***
 
@@ -135,6 +139,7 @@ stacks:
 ```
 ### Keep Or Use Parameter Value
 There might be a situation where general infrastructure changes are a manual step and application deployments are automated in a CLD pipeline. One common implementation of this is to trigger CloudFormation updates only changing a parameter for the applications version. The causes trouble with Cfn-Sphere considering the stack-configuration file as it's single source of truth. In fact Cfn-Sphere would overwrite the newer value of a parameter with whatever is stored in the config file. To overcome this limitation, one can use the `|KeepOrUse|` macro. This will use the given default value for stack creations and the last value for any update action on the stack.
+
 Example:
 ```YAML
 region: eu-west-1

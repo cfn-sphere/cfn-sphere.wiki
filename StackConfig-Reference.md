@@ -77,6 +77,34 @@ If the referenced stack is defined in the same stack-configuration file, Cfn-Sph
 ## Parameter Macros
 Cfn-Sphere implements several macros to support common use-cases which can be used as parameter values in the stack-configuration file.
 
+### File content referencing
+One might want to get a parameter value from a files content. Be it a plain text file or a json/yaml file. This can help to integrate cfn-sphere with other tools like CI servers.
+
+Example on how to get the content of a file as value for `dockerImageVersion`:
+```YAML
+region: eu-west-1
+stacks:
+  myapp:
+    template-url: templates/my-app.yml
+    parameters:
+      dockerImage: 'my-image'
+      dockerImageVersion: "|File|latest-version.txt"
+```
+
+Example on how to get a specific field from a json file:
+```YAML
+region: eu-west-1
+stacks:
+  myapp:
+    template-url: templates/my-app.yml
+    parameters:
+      dockerImage: 'my-image'
+      dockerImageVersion: "|File|latest-version.json|<jmespath pattern>"
+```
+
+You can use any [jmespath](http://jmespath.org) pattern to query the data you would like to have.
+
+
 ### KMS encrypted parameters
 KMS is very nice to ensure that there are no plain text credentials in any config file. One can encrypt something with KMS and put the cypher text into the stack configuration. The AWS iAM user/role used to execute cfn-sphere needs "kms:Decrypt" permission for the key used for encryption.
 

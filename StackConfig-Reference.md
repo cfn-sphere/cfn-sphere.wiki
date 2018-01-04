@@ -5,9 +5,9 @@
   * [Cross-Stack referencing](#cross-stack-referencing)
   * [Parameter Macros](#parameter-macros)
     * [File content referencing](#file-content-referencing)
-    * [KMS encrypted parameters](#file-content-referencing)
-    * [Latest Taupage AMI](#file-content-referencing)
-    * [Keep Or Use Parameter Value](#file-content-referencing)
+    * [KMS encrypted parameters](#kms-encrypted-parameters)
+    * [Latest Taupage AMI](#latest-taupage-ami)
+    * [Keep Or Use Parameter Value](#keep-or-use-parameter-value)
 
 ***
 
@@ -107,6 +107,15 @@ stacks:
 ```
 
 You can use any [jmespath](http://jmespath.org) pattern to query the data you would like to have.
+Imagine the following content of account-config.json:
+```
+{
+  "id": "12345",
+  "name": "my-account"
+}
+```
+
+You can get the account id from it with `|File|account-config.json|id`
 
 
 ### KMS encrypted parameters

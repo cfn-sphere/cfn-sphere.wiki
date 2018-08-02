@@ -6,7 +6,7 @@
   * [Parameter Macros](#parameter-macros)
     * [File content referencing](#file-content-referencing)
     * [KMS encrypted parameters](#kms-encrypted-parameters)
-    * [SSM parameters](#kms-encrypted-parameters)
+    * [SSM parameters](#ssm-parameters)
     * [Latest Taupage AMI](#latest-taupage-ami)
     * [Keep Or Use Parameter Value](#keep-or-use-parameter-value)
 

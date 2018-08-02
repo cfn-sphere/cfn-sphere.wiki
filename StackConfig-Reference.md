@@ -133,6 +133,21 @@ stacks:
       restApiKey: '|kms|<cyphertext>'
 ```
 
+### SSM parameters
+AWS SSM (Systems Manager) offers a key-value store feature for config variables. These can be referenced in cfn-sphere stack config as follows. Cfn-Sphere will fetch the referenced value on every sync executed on the stack config.
+
+Example:
+```YAML
+region: eu-west-1
+stacks:
+  myapp:
+    template-url: templates/my-app.yml
+    parameters:
+      dockerImage: 'my-image'
+      dockerImageVersion: 100
+      restApiKey: '|ssm|my-service/prod/restApiKey'
+```
+
 ### Latest Taupage AMI
 To make sure that a stack always uses the latest Taupage base AMI, one can fill a corresponding parameter with `|LatestTaupageAmi|`. This resolves to the id of the latest AMI available with name matching "Taupage-AMI-".
 Example:
